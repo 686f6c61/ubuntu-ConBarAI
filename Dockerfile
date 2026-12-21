@@ -1,4 +1,4 @@
-FROM nginxinc/nginx-unprivileged:alpine
+FROM nginx/nginx-unprivileged:alpine
 COPY --chown=nginx:nginx docs/ /usr/share/nginx/html/
 COPY --chown=nginx:nginx nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 8080
