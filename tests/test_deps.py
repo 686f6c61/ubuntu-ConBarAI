@@ -47,3 +47,18 @@ def test_apply_input_region_captura_keyerror():
     cuerpo = texto.split("def apply_input_region(self):", 1)[1]
     cuerpo = cuerpo.split("def ", 1)[0]
     assert "KeyError" in cuerpo
+
+
+def test_smoke_appimage_instala_todas_las_dependencias():
+    """El runner y el instalador no pueden divergir al agregar paquetes apt."""
+    texto = (ROOT / "scripts/check-appimage.sh").read_text(encoding="utf-8")
+    texto = texto.replace(chr(92) + "\n", "")
+    comando = re.search(r"^sudo apt-get install -y (.*)$", texto, re.M)
+    assert comando, "Smoke sin instalación de dependencias"
+    assert set(comando.group(1).split()) == set(_deps_install_sh())
+
+
+@pytest.mark.parametrize("workflow", ["ci.yml", "release.yml"])
+def test_workflow_ejecuta_smoke_appimage(workflow):
+    texto = (ROOT / ".github/workflows" / workflow).read_text(encoding="utf-8")
+    assert "run: bash scripts/check-appimage.sh dist" in texto
