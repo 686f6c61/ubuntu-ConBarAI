@@ -19,3 +19,12 @@ jobs:
         run: ruff check .
       - name: Tests unitarios
         run: python -m pytest -q
+
+  appimage:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir y probar AppImage (instalar sin lanzar)
+        run: bash scripts/check-appimage.sh dist
